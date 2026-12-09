@@ -13,6 +13,7 @@ keystore.properties
 *.p12
 *.pem
 *.key
+include/secrets.h
 
 # 操作系统与通用编辑器临时文件
 .DS_Store
@@ -21,32 +22,64 @@ Desktop.ini
 *.swp
 *~
 .history/
+.vscode/
+.idea/
+*.iml
 
-# Gradle / Kotlin
+# Web / Node / Vite
+node_modules/
+dist/
+.vite/
+.next/
+.nuxt/
+coverage/
+
+# Java / Gradle / Kotlin / Android
 .gradle/
 build/
 .kotlin/
-
-# Log / OS Files
+target/
 *.log
-
-# Android Studio generated files and folders
 captures/
 .externalNativeBuild/
 .cxx/
 *.aab
 *.apk
 output-metadata.json
-
-# IntelliJ
-*.iml
-.idea/
 misc.xml
 deploymentTargetDropDown.xml
 render.experimental.xml
-
-# Google Services
 google-services.json
-
-# Android Profiling
 *.hprof
+
+# Go
+*.test
+*.out
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# iOS / Xcode
+DerivedData/
+*.xcuserstate
+Pods/
+
+# PlatformIO (Embedded)
+.pio/
+
+# Terraform / IaC
+.terraform/
+*.tfstate
+*.tfstate.*
+*.auto.tfvars

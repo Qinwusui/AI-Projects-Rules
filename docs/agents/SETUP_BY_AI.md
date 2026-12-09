@@ -21,11 +21,11 @@
    - 检查是否已存在其他 AI 规则文件（如 CLAUDE.md、.cursor/rules 等）。
 2. 先用交互式多选问答向我逐项确认：
    - 受保护主分支与默认构建/测试/Lint 命令；
-   - 需要保留或移除的 docs/agents/stacks/ 技术栈扩展（若当前非 Android/Kotlin 项目，确认是否移除 android_kotlin/ 并基于 docs/agents/templates/stack_extension.md 新建对应技术栈扩展）；
+   - 需要保留或移除的 docs/agents/stacks/ 技术栈扩展（当前内置 11 套：android_kotlin、web_frontend、java_spring、go_backend、python、flutter_dart、ios_swift、lua、platformio_embedded、linux_ops、devops_infra；若命中多框架子包如 web_frontend，进一步确认仅保留 react.md 或 vue.md；若未内置，基于 docs/agents/templates/stack_extension.md 新建）；
    - 是否需要启用其他 AI 工具桥接文件。
 3. 经我确认后：
    - 回填 `AGENTS.md` 中的「项目覆写配置区 (Project Profile)」与模块索引；
-   - 清理未启用的技术栈扩展目录；
+   - 清理所有未启用的技术栈扩展目录（以及多框架包内未使用的子文档）；
    - 如核心业务存在复杂状态机或不可妥协的队列/一致性约束，提示我后续可基于 `docs/agents/templates/domain_contract.md` 建立领域契约。
 ```
 

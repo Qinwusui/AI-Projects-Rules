@@ -30,13 +30,29 @@
     ├── templates/
     │   ├── domain_contract.md                     # 通用领域/状态机/队列契约模板
     │   └── stack_extension.md                     # 新增其他技术栈扩展的编写骨架
-    └── stacks/
-        └── android_kotlin/                        # 可选技术栈扩展：Android / Kotlin / Compose / Koin / Gradle
-            ├── README.md                          # 扩展启用核对清单与索引
-            ├── architecture_mvi_kmp.md            # 分层、MVI、KMP/CMP、序列化、WebView 桥作用域取消
-            ├── ui_compose.md                      # Compose 组件封装、重组优化、TestTag、@Preview、Edge-to-Edge 尺寸
-            ├── di_koin_spi.md                     # Koin DI、SPI 注册、限定符、ViewModel 工厂防崩溃、循环依赖破环
-            └── gradle_coroutines.md               # Gradle 多变体/ABI/发版校验、Kotlin 协程/Flow、Android 性能实测
+    └── stacks/                                    # 可选技术栈扩展（内置 11 套，接入后按需保留、裁剪或新增）
+        ├── android_kotlin/                        # Android / Kotlin / Compose / Koin / Gradle（含 4 份子细则）
+        │   └── README.md
+        ├── web_frontend/                          # Web 前端（含 typescript_web.md、react.md、vue.md）
+        │   └── README.md
+        ├── java_spring/                           # Java / Spring Boot 后端
+        │   └── README.md
+        ├── go_backend/                            # Go 后端 / CLI
+        │   └── README.md
+        ├── python/                                # Python 后端 / 脚本 / AI 工程
+        │   └── README.md
+        ├── flutter_dart/                          # Flutter / Dart 跨端
+        │   └── README.md
+        ├── ios_swift/                             # iOS / Swift / SwiftUI 原生
+        │   └── README.md
+        ├── lua/                                   # Lua 5.x / LuaJIT / OpenResty / 热更 / 嵌入式
+        │   └── README.md
+        ├── platformio_embedded/                   # PlatformIO 嵌入式 (C/C++)
+        │   └── README.md
+        ├── linux_ops/                             # Linux 运维与 Shell 脚本
+        │   └── README.md
+        └── devops_infra/                          # Docker / K8s / Helm / CI-CD / Nginx / Terraform / 监控
+            └── README.md
 ```
 
 ## 快速套用到其他项目

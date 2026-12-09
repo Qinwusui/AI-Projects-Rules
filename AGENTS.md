@@ -23,7 +23,7 @@
 | **默认构建验证命令** | `./gradlew testDebugUnitTest`（按项目实际命令覆写） | 长任务或日常编译验证时的基准命令，无需每次重复询问 |
 | **默认静态检查 (Lint) 命令** | `./gradlew lint`（按项目实际命令覆写） | 提交前针对受影响模块执行的静态检查命令 |
 | **统一日志设施与脱敏入口** | 项目统一 Logger / 脱敏工具类（禁止 `println`/原生调试打印） | 业务与核心模块必须使用的日志封装入口 |
-| **启用的技术栈扩展** | [Android / Kotlin 技术栈扩展](docs/agents/stacks/android_kotlin/README.md) | 根据项目技术栈启用或移除 `docs/agents/stacks/` 下的对应目录 |
+| **启用的技术栈扩展** | 按需从第 7.3 节 11 套内置扩展中启用（未启用目录可删除） | 根据项目实际技术栈启用或移除 `docs/agents/stacks/` 下的对应目录 |
 | **项目领域硬契约索引** | 按需在 `docs/agents/contracts/` 下新增（参考 [领域契约模板](docs/agents/templates/domain_contract.md)） | 核心状态机、队列、资金/安全等不可妥协的业务硬契约 |
 | **临时文件目录** | `temp/` | 调试、排错、中间产物统一存放目录（必须配置在 `.gitignore` 中） |
 
@@ -79,4 +79,17 @@
 7. **[技术栈扩展编写模板](docs/agents/templates/stack_extension.md)**：为其他技术栈（Web/Go/Java/Python/iOS 等）新增扩展规约的标准骨架。
 
 ### 7.3 可选技术栈扩展（按项目实际启用）
-8. **[Android / Kotlin 技术栈扩展](docs/agents/stacks/android_kotlin/README.md)**：涵盖 Android 分层/MVI/KMP/WebView 桥、Jetpack Compose、Koin/SPI、Gradle 多变体与协程/性能实测规范。
+8. **客户端与跨端**
+   - **[Android / Kotlin 技术栈扩展](docs/agents/stacks/android_kotlin/README.md)**：Android 分层/MVI/KMP/WebView 桥、Jetpack Compose、Koin/SPI、Gradle 多变体与协程/性能实测。
+   - **[Web 前端技术栈扩展](docs/agents/stacks/web_frontend/README.md)**：TypeScript 严格类型/XSS 防护/AbortController、React Hooks 与渲染优化、Vue 3 `<script setup>` 与响应式边界。
+   - **[Flutter / Dart 跨端技术栈扩展](docs/agents/stacks/flutter_dart/README.md)**：健全空安全、不可变状态、Widget 拆分、`mounted` 安全与 Profile 真机实测。
+   - **[iOS / Swift / SwiftUI 原生技术栈扩展](docs/agents/stacks/ios_swift/README.md)**：值类型与防循环引用、`@MainActor` 与结构化并发、SwiftUI 状态所有权与 Instruments 实测。
+9. **后端与脚本**
+   - **[Java / Spring Boot 后端扩展](docs/agents/stacks/java_spring/README.md)**：Entity/DTO 隔离、构造器注入、`@Transactional` 防失效、有界线程池、SLF4J 脱敏与 JFR/JMH 基线。
+   - **[Go 后端技术栈扩展](docs/agents/stacks/go_backend/README.md)**：`cmd/internal/pkg` 分层、`ctx` 第一参数、防 Goroutine 泄漏与优雅停机、错误处理、`-race` 与 `pprof`。
+   - **[Python 后端与工程化扩展](docs/agents/stacks/python/README.md)**：虚拟环境与锁文件、全量类型注解、禁协程阻塞事件循环、Schema/ORM 隔离、`ruff/mypy/pytest`。
+   - **[Lua 技术栈扩展](docs/agents/stacks/lua/README.md)**：严格 `local`、版本兼容、数组空洞禁令、`pcall` 边界、热路径零短命分配及 OpenResty/游戏/嵌入式宿主边界。
+10. **嵌入式与运维基础设施**
+    - **[PlatformIO 嵌入式 (C/C++) 扩展](docs/agents/stacks/platformio_embedded/README.md)**：HAL 解耦、`native` 单测、ISR 五禁令、防 `millis()` 回绕、静态内存、Flash 磨损保护与锁版本。
+    - **[Linux 运维与 Shell 脚本扩展](docs/agents/stacks/linux_ops/README.md)**：`set -euo pipefail`、`shellcheck`、生产变更先备份防失联（豁免 `gpt.md` 禁备份条款）、`systemd` 与最小权限。
+    - **[DevOps 与基础设施工具扩展](docs/agents/stacks/devops_infra/README.md)**：Docker/Compose（禁 `:latest`/非 root）、K8s/Helm（配额/探针/Secret 防明文）、CI/CD、Nginx、Terraform/IaC 与监控告警。
