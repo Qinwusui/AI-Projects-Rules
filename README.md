@@ -11,7 +11,8 @@
 3. **主分支保护与 Git Worktree 自动隔离**：严禁直接在受保护主分支修改或提交；改动代码前自动创建独立 Worktree 并检出 `<类型>/<任务名_YYYYMMDD>` 分支（统一覆盖 `feat / fix / hotfix / refactor / release / other`），自动复制 `.env`、`local.properties` 等本地忽略文件。
 4. **架构演进与防熵增守则**：沉淀技术准入三问、存量历史模块豁免与渐进绞杀红线（禁在存量堆新业务）、宿主作用域与异步取消联动、契约先于实现与反向质询三问。
 5. **构建确定性与四级交付验证**：规范增量缓存优先、`clean` 触发边界、Windows PowerShell UTF-8 防乱码、单测 → UI/集成自动化 → 真机/人工 Checklist → 性能重构同口径实测基线。
-6. **唯一事实源与多 AI 工具兼容**：以根目录 [AGENTS.md](AGENTS.md) 的「项目覆写配置区」为唯一事实源，配合 [AI 一键接入指南](docs/agents/SETUP_BY_AI.md) 支持 Codex / Antigravity / Claude Code / Cursor 等工具桥接。
+6. **按需读取 (Progressive Disclosure) 防上下文膨胀**：将 11 套技术栈列表下沉至二级路由 [stacks/INDEX.md](docs/agents/stacks/INDEX.md)，根目录 [AGENTS.md](AGENTS.md) 仅保留极简总纲与「任务/后缀触发路由表」，明确**纯问答 0 额外读取**、**白名单隔离**及**禁止全量预读**硬禁令，避免无关技术栈与模板占用 AI 上下文窗口。
+7. **唯一事实源与多 AI 工具兼容**：以根目录 [AGENTS.md](AGENTS.md) 的「项目覆写配置区」为唯一事实源，配合 [AI 一键接入指南](docs/agents/SETUP_BY_AI.md) 为 Codex / Antigravity / Claude Code / Cursor 提供按需桥接片段。
 
 ## 目录结构
 
@@ -30,7 +31,8 @@
     ├── templates/
     │   ├── domain_contract.md                     # 通用领域/状态机/队列契约模板
     │   └── stack_extension.md                     # 新增其他技术栈扩展的编写骨架
-    └── stacks/                                    # 可选技术栈扩展（内置 11 套，接入后按需保留、裁剪或新增）
+    └── stacks/                                    # 可选技术栈扩展（内置 11 套，按需读取与裁剪）
+        ├── INDEX.md                               # 二级技术栈路由清单（特征文件/后缀 -> 目标栈，白名单已配时禁读）
         ├── android_kotlin/                        # Android / Kotlin / Compose / Koin / Gradle（含 4 份子细则）
         │   └── README.md
         ├── web_frontend/                          # Web 前端（含 typescript_web.md、react.md、vue.md）

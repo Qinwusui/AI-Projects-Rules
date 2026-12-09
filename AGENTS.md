@@ -1,8 +1,8 @@
 # 项目核心纪律与 AI 协作总则
 
-本文件为项目 AI 协作与工程治理的顶层规范总纲（唯一事实源）。AI 与开发者 **必须** 严格遵守本文件定义的协作纪律，并通过模块化细则索引遵循各技术维度的规范要求。
+本文件为项目 AI 协作与工程治理的顶层规范总纲（唯一事实源）。AI 与开发者 **必须** 严格遵守本文件定义的协作纪律，并严格按照第 7 节「按需读取路由表」按当前任务阶段精确加载子规约。
 
-> **新项目接入提示**：将本文件与 `docs/agents/` 整包复制到目标仓库根目录后，可直接让 AI 阅读并执行 [AI 一键初始化指引](docs/agents/SETUP_BY_AI.md)，自动扫描项目特征并填充下方的「项目覆写配置区」。
+> **新项目接入提示**：将本文件与 `docs/agents/` 复制到目标仓库根目录后，可直接让 AI 阅读并执行 [AI 一键初始化指引](docs/agents/SETUP_BY_AI.md)，自动扫描项目特征并填充「项目覆写配置区」。
 
 ## 1. 规约强制力定义
 
@@ -23,8 +23,8 @@
 | **默认构建验证命令** | `./gradlew testDebugUnitTest`（按项目实际命令覆写） | 长任务或日常编译验证时的基准命令，无需每次重复询问 |
 | **默认静态检查 (Lint) 命令** | `./gradlew lint`（按项目实际命令覆写） | 提交前针对受影响模块执行的静态检查命令 |
 | **统一日志设施与脱敏入口** | 项目统一 Logger / 脱敏工具类（禁止 `println`/原生调试打印） | 业务与核心模块必须使用的日志封装入口 |
-| **启用的技术栈扩展** | 按需从第 7.3 节 11 套内置扩展中启用（未启用目录可删除） | 根据项目实际技术栈启用或移除 `docs/agents/stacks/` 下的对应目录 |
-| **项目领域硬契约索引** | 按需在 `docs/agents/contracts/` 下新增（参考 [领域契约模板](docs/agents/templates/domain_contract.md)） | 核心状态机、队列、资金/安全等不可妥协的业务硬契约 |
+| **启用的技术栈扩展** | `auto` | 已初始化项目请填写精确路径白名单（如 `docs/agents/stacks/go_backend/README.md`）；为 `auto` 时仅按特征懒匹配一次 [技术栈二级路由清单](docs/agents/stacks/INDEX.md) |
+| **项目领域硬契约索引** | `无` | 仅当存在核心状态机/队列等不可妥协硬契约时，挂入 `docs/agents/contracts/*.md` 路径 |
 | **临时文件目录** | `temp/` | 调试、排错、中间产物统一存放目录（必须配置在 `.gitignore` 中） |
 
 ## 3. 交互与响应规范 (Answers)
@@ -42,10 +42,9 @@
 
 ## 5. 主分支保护与 Git Worktree 隔离
 
-- 开始任何代码改动前， **必须** 先阅读 [编码纪律与 Git 工作流规约](docs/agents/coding_git.md) 与 [架构与状态管理规约](docs/agents/architecture.md)。
 - **主分支铁律**：以「项目覆写配置区」中的受保护主分支为准， **严禁直接在受保护主分支上修改、提交或推送代码**。
 - **自动 Worktree 检出**：
-  - AI 在修改代码前， **必须** 自动创建 Git Worktree 并检出对应分支，实现工作区绝对隔离。
+  - AI 在修改代码前， **必须** 自动创建 Git Worktree 并检出对应分支，实现工作区绝对隔离（执行前按第 7.2 节先读取 [coding_git.md](docs/agents/coding_git.md)）。
   - 创建 Worktree 后， **必须** 将「项目覆写配置区」声明且存在的本地忽略文件复制到新 Worktree，确保构建与运行环境正常。
   - 分支命名规范（统一 `<类型>/<任务名_YYYYMMDD>`）：
     - 功能开发：`feat/<任务名_YYYYMMDD>`
@@ -63,33 +62,28 @@
   - 若运行环境中已挂载 IDE / MCP 扩展能力， **必须** 优先使用其高级功能（如符号查找、语义搜索、重构与工程构建）。
   - 若当前环境无 MCP 或工具不可用， **必须** 自动无缝降级使用命令行与原生文件操作工具，保证开发与验证任务不中断。
 
-## 7. 模块化规约索引 (Docs Index)
+## 7. 按需读取纪律与触发路由表 (Progressive Disclosure)
 
-工程开发、架构与交付细则按职责模块化下沉至 `docs/agents/` 目录，开发与审查时 **必须** 严格对照执行：
+### 7.1 强制按需加载禁令
 
-### 7.1 通用内核规约
-1. **[AI 一键初始化与多工具接入指南](docs/agents/SETUP_BY_AI.md)**：新项目快速接入、AI 自动扫描回填配置区、多 AI 工具桥接片段。
-2. **[架构与状态管理规约](docs/agents/architecture.md)**：技术准入三问、通用分层与单向依赖、存量豁免与渐进绞杀、宿主生命周期与异步取消、架构师反熵增守则。
-3. **[编码纪律与 Git 工作流规约](docs/agents/coding_git.md)**：主分支保护与 Worktree 隔离、统一分支规范、导入/防破坏/类型安全/日志脱敏/资源释放/注释纪律、提交前 Lint 零新增门禁、PR 单一职责与 `temp/` 清理。
-4. **[构建与测试验证规约](docs/agents/build_test.md)**：构建基准与确定性发版、跨平台 UTF-8 编码防乱码、增量缓存与 `clean` 边界、四级交付验证机制、通用异步并发原则。
-5. **[GPT 系列模型执行规范](docs/agents/gpt.md)** / **[GPT Execution Mode Rules](docs/agents/gpt_en.md)**：消除长任务过度自审与冗余 I/O 校验（仅去冗余，不豁免编译/测试/Lint 门禁）。
+- **严禁全量预读**： **严禁** 在会话启动时或读完本文件后一次性读取 `docs/agents/` 下的所有文档。
+- **纯问答零额外读取**：对于纯概念问答、代码解释或只读检索任务，仅遵守本文件即可， **禁止** 额外读取任何子规约。
+- **白名单绝对隔离**：若第 2 节「启用的技术栈扩展」已配置具体路径白名单， **严禁** 读取 [技术栈二级路由清单](docs/agents/stacks/INDEX.md) 或任何白名单以外的技术栈目录。
+- **隔离初始化与模板**：非“首次接入/初始化规约”任务 **禁止** 读取 [SETUP_BY_AI.md](docs/agents/SETUP_BY_AI.md)；非“新建领域契约或新栈扩展”任务 **禁止** 读取 `docs/agents/templates/*`。
+- **GPT 规范按需二选一**：仅当当前模型为 GPT 系列且进入长任务执行阶段时，按语言二选一读取 [gpt.md](docs/agents/gpt.md) 或 [gpt_en.md](docs/agents/gpt_en.md)， **绝不** 同时读取两份。
 
-### 7.2 通用契约与扩展模板
-6. **[领域与状态机契约模板](docs/agents/templates/domain_contract.md)**：沉淀单一事实来源、状态枚举、硬约束、禁令、故障恢复与回归索引的标准骨架。
-7. **[技术栈扩展编写模板](docs/agents/templates/stack_extension.md)**：为其他技术栈（Web/Go/Java/Python/iOS 等）新增扩展规约的标准骨架。
+### 7.2 通用内核与工具触发路由表
 
-### 7.3 可选技术栈扩展（按项目实际启用）
-8. **客户端与跨端**
-   - **[Android / Kotlin 技术栈扩展](docs/agents/stacks/android_kotlin/README.md)**：Android 分层/MVI/KMP/WebView 桥、Jetpack Compose、Koin/SPI、Gradle 多变体与协程/性能实测。
-   - **[Web 前端技术栈扩展](docs/agents/stacks/web_frontend/README.md)**：TypeScript 严格类型/XSS 防护/AbortController、React Hooks 与渲染优化、Vue 3 `<script setup>` 与响应式边界。
-   - **[Flutter / Dart 跨端技术栈扩展](docs/agents/stacks/flutter_dart/README.md)**：健全空安全、不可变状态、Widget 拆分、`mounted` 安全与 Profile 真机实测。
-   - **[iOS / Swift / SwiftUI 原生技术栈扩展](docs/agents/stacks/ios_swift/README.md)**：值类型与防循环引用、`@MainActor` 与结构化并发、SwiftUI 状态所有权与 Instruments 实测。
-9. **后端与脚本**
-   - **[Java / Spring Boot 后端扩展](docs/agents/stacks/java_spring/README.md)**：Entity/DTO 隔离、构造器注入、`@Transactional` 防失效、有界线程池、SLF4J 脱敏与 JFR/JMH 基线。
-   - **[Go 后端技术栈扩展](docs/agents/stacks/go_backend/README.md)**：`cmd/internal/pkg` 分层、`ctx` 第一参数、防 Goroutine 泄漏与优雅停机、错误处理、`-race` 与 `pprof`。
-   - **[Python 后端与工程化扩展](docs/agents/stacks/python/README.md)**：虚拟环境与锁文件、全量类型注解、禁协程阻塞事件循环、Schema/ORM 隔离、`ruff/mypy/pytest`。
-   - **[Lua 技术栈扩展](docs/agents/stacks/lua/README.md)**：严格 `local`、版本兼容、数组空洞禁令、`pcall` 边界、热路径零短命分配及 OpenResty/游戏/嵌入式宿主边界。
-10. **嵌入式与运维基础设施**
-    - **[PlatformIO 嵌入式 (C/C++) 扩展](docs/agents/stacks/platformio_embedded/README.md)**：HAL 解耦、`native` 单测、ISR 五禁令、防 `millis()` 回绕、静态内存、Flash 磨损保护与锁版本。
-    - **[Linux 运维与 Shell 脚本扩展](docs/agents/stacks/linux_ops/README.md)**：`set -euo pipefail`、`shellcheck`、生产变更先备份防失联（豁免 `gpt.md` 禁备份条款）、`systemd` 与最小权限。
-    - **[DevOps 与基础设施工具扩展](docs/agents/stacks/devops_infra/README.md)**：Docker/Compose（禁 `:latest`/非 root）、K8s/Helm（配额/探针/Secret 防明文）、CI/CD、Nginx、Terraform/IaC 与监控告警。
+| 触发条件（何时才读） | 精确读取目标 | 核心内容摘要 |
+| :--- | :--- | :--- |
+| 准备修改代码、创建 Worktree/分支、执行 Lint 或准备提交 PR | [coding_git.md](docs/agents/coding_git.md) | 主分支保护、Worktree 隔离、通用编码/脱敏/注释、Lint 门禁、`temp/` 清理 |
+| 涉及架构设计、新建模块、存量模块改造、跨边界异步取消或技术选型评审 | [architecture.md](docs/agents/architecture.md) | 技术准入三问、通用分层、存量渐进绞杀、宿主作用域取消、反熵增守则 |
+| 执行构建编译、编写/运行测试、Release 发版或第四级性能优化重构 | [build_test.md](docs/agents/build_test.md) | 构建缓存与 `clean` 边界、确定性发版、UTF-8 防乱码、四级验证门禁 |
+| 当前模型为 GPT 系列且进入长任务执行阶段（按语言二选一） | [gpt.md](docs/agents/gpt.md) / [gpt_en.md](docs/agents/gpt_en.md) | 消除过度自审与冗余 I/O 校验（不豁免构建/测试/Lint 门禁） |
+| 首次将本套件接入新项目或配置多 AI 工具桥接 | [SETUP_BY_AI.md](docs/agents/SETUP_BY_AI.md) | 仓库扫描、回填配置区、技术栈裁剪与桥接片段 |
+| 需要为复杂核心业务新建硬契约，或新建未内置技术栈扩展 | [domain_contract.md](docs/agents/templates/domain_contract.md) / [stack_extension.md](docs/agents/templates/stack_extension.md) | 领域状态机契约模板 / 技术栈扩展编写模板 |
+
+### 7.3 技术栈扩展路由规则
+
+- **已配置白名单时**：仅按第 2 节「启用的技术栈扩展」读取对应技术栈入口；若该入口包含子路由表（如多文件扩展包）， **必须** 仅读取当前修改模块命中的子文件。
+- **仍为 `auto` 时**：仅在即将编写或修改特定技术栈代码前，读取一次 [技术栈二级路由清单](docs/agents/stacks/INDEX.md) 精确匹配项目特征文件，绝不遍历无关技术栈目录。
